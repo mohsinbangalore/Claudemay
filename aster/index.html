@@ -228,7 +228,6 @@ button { font: inherit; color: inherit; border: none; background: none; cursor: 
   transform-origin: center; transform: scaleY(.45); transition: transform .35s ease;
 }
 
-/* speaking / listening states */
 .v-speaking .voice-orb { animation: breathe 2.4s ease-in-out infinite; }
 .v-speaking .ring { animation: ring 2.6s ease-out infinite; }
 .v-speaking .r2 { animation-delay: .85s; }
@@ -421,7 +420,7 @@ button { font: inherit; color: inherit; border: none; background: none; cursor: 
   position: absolute; inset: 0; display: flex; flex-direction: column;
 }
 
-/* ───────── TWEAKS PANEL (minimal inline version) ───────── */
+/* ───────── TWEAKS PANEL ───────── */
 .twk-panel {
   position: fixed; right: 16px; bottom: 16px; z-index: 9999;
   background: rgba(250,249,247,.9); color: #29261b;
@@ -464,14 +463,13 @@ button { font: inherit; color: inherit; border: none; background: none; cursor: 
 <body>
 <div id="root"></div>
 
-<script src="../vendor/react.js"></script>
-<script src="../vendor/react-dom.js"></script>
-<script src="../vendor/babel.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.development.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.development.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.29.0/babel.min.js"></script>
 
 <script type="text/babel">
 const { useState, useEffect, useRef, useCallback } = React;
 
-/* ─── DATA ─── */
 const DATA = {
   business: { name: "Aster Clinic", category: "Healthcare", monogram: "AC", tagline: "Quality healthcare, when you need it most", agent: "Grok" },
   intents: [
@@ -513,7 +511,6 @@ const DATA = {
   location: "Aster Clinic · Al Qusais, Dubai",
 };
 
-/* ─── ICONS ─── */
 function Icon({ name, size = 24, stroke = 2, style = {}, className = "" }) {
   const p = { fill: "none", stroke: "currentColor", strokeWidth: stroke, strokeLinecap: "round", strokeLinejoin: "round" };
   const paths = {
@@ -544,7 +541,6 @@ function Icon({ name, size = 24, stroke = 2, style = {}, className = "" }) {
   );
 }
 
-/* ─── VOICE HERO ─── */
 function VoiceHero({ state = "idle", variant = "orb", size = 132, calm = false }) {
   const bars = 7;
   return (
@@ -576,7 +572,6 @@ function VoiceHero({ state = "idle", variant = "orb", size = 132, calm = false }
   );
 }
 
-/* ─── SHARED COMPONENTS ─── */
 function Stars({ rating }) {
   return (
     <span className="stars">
@@ -658,7 +653,6 @@ function Composer({ quickIntents, onQuick }) {
   );
 }
 
-/* ─── TYPEWRITER ─── */
 function useTypewriter(text, speed = 22, startDelay = 120) {
   const [shown, setShown] = useState("");
   const [done, setDone] = useState(false);
@@ -675,7 +669,6 @@ function useTypewriter(text, speed = 22, startDelay = 120) {
   return [shown, done];
 }
 
-/* ─── SCREENS ─── */
 function Landing({ business, intents, onOpen, onHome }) {
   return (
     <div className="screen landing">
@@ -712,8 +705,8 @@ function Landing({ business, intents, onOpen, onHome }) {
 
 function Conversation({ business, doctors, quickIntents, intent, onBack, onPickDoctor, voiceVariant, calm }) {
   const greet = intent && intent.id !== "book"
-    ? `Sure, Muhsin — let's look at ${intent.title.toLowerCase()}. Here's what I found.`
-    : "I'll find the doctors with open slots right now, Muhsin.";
+    ? `Sure, Muhsin — let’s look at ${intent.title.toLowerCase()}. Here’s what I found.`
+    : "I’ll find the doctors with open slots right now, Muhsin.";
   const [line, done] = useTypewriter(greet, 20, 500);
   const speaking = !done;
   const [userMsg, setUserMsg] = useState(null);
@@ -750,7 +743,7 @@ function Conversation({ business, doctors, quickIntents, intent, onBack, onPickD
 function Booking({ business, doctor, slots, onBack, onConfirm, voiceVariant, calm }) {
   const [sel, setSel] = useState(null);
   const line = sel
-    ? `That's ${sel.day} ${sel.date} at ${sel.time}. Shall I confirm it?`
+    ? `That’s ${sel.day} ${sel.date} at ${sel.time}. Shall I confirm it?`
     : `Booking with ${doctor.name} for ${doctor.dept.toLowerCase()}. Pick a time that works.`;
 
   return (
@@ -802,7 +795,7 @@ function Booking({ business, doctor, slots, onBack, onConfirm, voiceVariant, cal
 
 function Confirmation({ business, doctor, slot, location, onDone, onBack, voiceVariant, calm }) {
   const apt = "APT-873246";
-  const [line] = useTypewriter("You're all set, Muhsin. I'll send a reminder a day before.", 20, 400);
+  const [line] = useTypewriter("You’re all set, Muhsin. I’ll send a reminder a day before.", 20, 400);
   const rows = [
     ["Doctor", doctor.name],
     ["Department", doctor.dept],
@@ -844,7 +837,6 @@ function Confirmation({ business, doctor, slot, location, onDone, onBack, voiceV
   );
 }
 
-/* ─── IOS DEVICE FRAME ─── */
 function DeviceFrame({ children, dark }) {
   const statusColor = dark ? "#fff" : "#000";
   return (
@@ -853,20 +845,17 @@ function DeviceFrame({ children, dark }) {
       <div className="device-statusbar" style={{ color: statusColor }}>
         <span style={{ fontWeight: 590, fontSize: 15 }}>9:41</span>
         <div style={{ display: "flex", gap: 6, alignItems: "center" }}>
-          {/* signal bars */}
           <svg width="19" height="12" viewBox="0 0 19 12">
             <rect x="0" y="7.5" width="3.2" height="4.5" rx="0.7" fill={statusColor}/>
             <rect x="4.8" y="5" width="3.2" height="7" rx="0.7" fill={statusColor}/>
             <rect x="9.6" y="2.5" width="3.2" height="9.5" rx="0.7" fill={statusColor}/>
             <rect x="14.4" y="0" width="3.2" height="12" rx="0.7" fill={statusColor}/>
           </svg>
-          {/* wifi */}
           <svg width="17" height="12" viewBox="0 0 17 12">
             <path d="M8.5 3.2C10.8 3.2 12.9 4.1 14.4 5.6L15.5 4.5C13.7 2.7 11.2 1.5 8.5 1.5C5.8 1.5 3.3 2.7 1.5 4.5L2.6 5.6C4.1 4.1 6.2 3.2 8.5 3.2Z" fill={statusColor}/>
             <path d="M8.5 6.8C9.9 6.8 11.1 7.3 12 8.2L13.1 7.1C11.8 5.9 10.2 5.1 8.5 5.1C6.8 5.1 5.2 5.9 3.9 7.1L5 8.2C5.9 7.3 7.1 6.8 8.5 6.8Z" fill={statusColor}/>
             <circle cx="8.5" cy="10.5" r="1.5" fill={statusColor}/>
           </svg>
-          {/* battery */}
           <svg width="27" height="13" viewBox="0 0 27 13">
             <rect x="0.5" y="0.5" width="23" height="12" rx="3.5" stroke={statusColor} strokeOpacity="0.35" fill="none"/>
             <rect x="2" y="2" width="20" height="9" rx="2" fill={statusColor}/>
@@ -882,7 +871,6 @@ function DeviceFrame({ children, dark }) {
   );
 }
 
-/* ─── TWEAKS PANEL ─── */
 function TweaksPanel({ theme, setTheme, voiceStyle, setVoiceStyle, calmMotion, setCalmMotion }) {
   return (
     <div className="twk-panel">
@@ -914,13 +902,11 @@ function TweaksPanel({ theme, setTheme, voiceStyle, setVoiceStyle, calmMotion, s
   );
 }
 
-/* ─── APP ─── */
 function App() {
   const D = DATA;
   const [theme, setTheme] = useState("editorial");
   const [voiceStyle, setVoiceStyle] = useState("orb");
   const [calmMotion, setCalmMotion] = useState(false);
-
   const [screen, setScreen] = useState("landing");
   const [intent, setIntent] = useState(null);
   const [doctor, setDoctor] = useState(null);
@@ -933,8 +919,6 @@ function App() {
   const reset = () => { setScreen("landing"); setIntent(null); setDoctor(null); setSlot(null); };
 
   const dark = theme === "editorial";
-  const variant = voiceStyle;
-  const calm = calmMotion;
 
   return (
     <div className="stage" data-theme={theme}>
@@ -948,26 +932,25 @@ function App() {
               key={flash}
               business={D.business} doctors={D.doctors} quickIntents={D.quickIntents}
               intent={intent} onBack={reset} onPickDoctor={pickDoctor}
-              voiceVariant={variant} calm={calm}
+              voiceVariant={voiceStyle} calm={calmMotion}
             />
           )}
           {screen === "booking" && doctor && (
             <Booking
               business={D.business} doctor={doctor} slots={D.slots[doctor.id]}
               onBack={() => setScreen("chat")} onConfirm={confirm}
-              voiceVariant={variant} calm={calm}
+              voiceVariant={voiceStyle} calm={calmMotion}
             />
           )}
           {screen === "confirmed" && doctor && slot && (
             <Confirmation
               business={D.business} doctor={doctor} slot={slot} location={D.location}
               onDone={reset} onBack={() => setScreen("booking")}
-              voiceVariant={variant} calm={calm}
+              voiceVariant={voiceStyle} calm={calmMotion}
             />
           )}
         </div>
       </DeviceFrame>
-
       <TweaksPanel
         theme={theme} setTheme={setTheme}
         voiceStyle={voiceStyle} setVoiceStyle={setVoiceStyle}
