@@ -700,13 +700,23 @@ function closeChat() {
 }
 
 /* ── CHAT ─────────────────────────────────────── */
+function escapeHtml(text) {
+  return String(text)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 function addMsg(html, type) {
   const box = document.getElementById('cmsgs');
   if (!box) return;
   const t = new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
   const d = document.createElement('div');
   d.className = `mwrap ${type}`;
-  d.innerHTML = `<div class="mbub ${type}">${html}</div><div class="mtime">${t}</div>`;
+  const body = type === 'user' ? escapeHtml(html) : html;
+  d.innerHTML = `<div class="mbub ${type}">${body}</div><div class="mtime">${t}</div>`;
   box.appendChild(d);
   box.scrollTop = box.scrollHeight;
 }
